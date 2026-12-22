@@ -13,6 +13,10 @@
 
   <!-- 이미지 로드 오류 자동 탐색 및 상단 로고 여백 자동 트림 헬퍼 -->
   <script>
+    /**
+     * 이미지 로드 실패 시 대체 경로 및 확장자를 순차적으로 탐색합니다.
+     * 모두 실패할 경우 대체 UI(.img-fallback)를 표시합니다.
+     */
     window.__handleImgError = function (img) {
       if (!img) return;
       try {
@@ -51,6 +55,51 @@
             './[실내건축종합설계3 C반] 202333047 최서림 본패널(갈치골목).jpg',
             './[실내건축종합설계3 C반] 202333047 최서림 본패널(갈치골목).png',
             './seorim/[실내건축종합설계3 C반] 202333047 최서림 본패널(갈치골목).jpg'
+          ];
+        } else if (assetKey === 'KakaoTalk_20261222_174125997.jpg') {
+          candidates = [
+            './KakaoTalk_20261222_174125997.jpg',
+            './KakaoTalk_20261222_174125997.JPG',
+            './KakaoTalk_20261222_174125997.png',
+            './fa1.png',
+            './fa1.jpg',
+            './seorim/KakaoTalk_20261222_174125997.jpg'
+          ];
+        } else if (assetKey === 'KakaoTalk_20261222_174125997_01.jpg') {
+          candidates = [
+            './KakaoTalk_20261222_174125997_01.jpg',
+            './KakaoTalk_20261222_174125997_01.JPG',
+            './KakaoTalk_20261222_174125997_01.png',
+            './fa2.png',
+            './fa2.jpg',
+            './seorim/KakaoTalk_20261222_174125997_01.jpg'
+          ];
+        } else if (assetKey === 'KakaoTalk_20261222_174125997_02.jpg') {
+          candidates = [
+            './KakaoTalk_20261222_174125997_02.jpg',
+            './KakaoTalk_20261222_174125997_02.JPG',
+            './KakaoTalk_20261222_174125997_02.png',
+            './fa3.png',
+            './fa3.jpg',
+            './seorim/KakaoTalk_20261222_174125997_02.jpg'
+          ];
+        } else if (assetKey === 'KakaoTalk_20261222_174725308.jpg') {
+          candidates = [
+            './KakaoTalk_20261222_174725308.jpg',
+            './KakaoTalk_20261222_174725308.JPG',
+            './KakaoTalk_20261222_174725308.png',
+            './fb1.png',
+            './fb1.jpg',
+            './seorim/KakaoTalk_20261222_174725308.jpg'
+          ];
+        } else if (assetKey === 'KakaoTalk_20261222_174810549.jpg') {
+          candidates = [
+            './KakaoTalk_20261222_174810549.jpg',
+            './KakaoTalk_20261222_174810549.JPG',
+            './KakaoTalk_20261222_174810549.png',
+            './fb2.png',
+            './fb2.jpg',
+            './seorim/KakaoTalk_20261222_174810549.jpg'
           ];
         } else if (origSrc && origSrc.indexOf('blob:') !== 0 && origSrc.indexOf('data:') !== 0) {
           var dotIdx = origSrc.lastIndexOf('.');
@@ -96,6 +145,9 @@
       }
     };
 
+    /**
+     * 이미지 로드 성공 시 대체 UI를 숨기고, 상단 로고인 경우 여백 자동 트림을 수행합니다.
+     */
     window.__handleImgLoad = function (img) {
       if (!img) return;
       img.removeAttribute('data-load-failed');
@@ -112,6 +164,9 @@
       }
     };
 
+    /**
+     * 좌측 상단 SeOm 로고 이미지 주변의 불필요한 검정 여백을 자동으로 잘라 정사이즈로 맞춥니다.
+     */
     window.__trimHeaderLogo = function (img) {
       if (!img || img.getAttribute('data-trimmed') === '1') return;
       if (!img.naturalWidth || !img.naturalHeight) return;
@@ -163,6 +218,9 @@
   </script>
 
   <style>
+    /* ========================================================================
+       1. DESIGN TOKENS & RESET
+       ======================================================================== */
     :root {
       --bg-page: #ffffff;
       --bg-subtle: #f7f7f6;
@@ -239,6 +297,9 @@
       }
     }
 
+    /* ========================================================================
+       2. INTRO SPLASH
+       ======================================================================== */
     .intro-splash {
       position: fixed;
       inset: 0;
@@ -309,6 +370,9 @@
       width: clamp(140px, 24vw, 220px);
     }
 
+    /* ========================================================================
+       3. FIXED HEADER
+       ======================================================================== */
     .site-header {
       position: fixed;
       top: 0;
@@ -438,6 +502,9 @@
       background-color: #141414;
     }
 
+    /* ========================================================================
+       4. NAVIGATION DRAWER
+       ======================================================================== */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -578,6 +645,9 @@
       line-height: 1.7;
     }
 
+    /* ========================================================================
+       5. PAGE VIEW & HERO / ABOUT / PROJECTS / FOOTER
+       ======================================================================== */
     .page-view {
       display: none;
     }
@@ -996,6 +1066,9 @@
       color: var(--text-muted);
     }
 
+    /* ========================================================================
+       6. ARCHIVE DETAIL PAGE
+       ======================================================================== */
     .archive-page {
       padding-top: calc(var(--header-h) + 28px);
       padding-bottom: 96px;
@@ -1062,7 +1135,7 @@
 
     .archive-split {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -1075,6 +1148,7 @@
     }
 
     .archive-visual-panel {
+      min-width: 0;
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-light);
       padding: 28px 20px;
@@ -1280,10 +1354,12 @@
     }
 
     .archive-info-panel {
+      min-width: 0;
       background-color: #ffffff;
       border: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
     .archive-info-header {
@@ -1323,6 +1399,7 @@
       display: flex;
       flex-direction: column;
       gap: 22px;
+      min-width: 0;
     }
 
     @media (min-width: 768px) {
@@ -1378,7 +1455,93 @@
       word-break: keep-all;
     }
 
+    /* ========================================================================
+       6-1. DETAIL PHOTO GALLERY (DESIGN NOTE 상단 · 양옆 여백 완벽 정렬)
+       ======================================================================== */
+    .detail-photo-grid {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: grid;
+      gap: 8px;
+      margin-bottom: -10px;
+    }
+
+    @media (min-width: 768px) {
+      .detail-photo-grid {
+        gap: 10px;
+      }
+    }
+
+    /* Unit A: 좌측 세로 1장(2행 병합) + 우측 가로 2장(상/하 스택) */
+    .detail-photo-grid.layout-collage-3 {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-rows: auto auto;
+    }
+
+    .detail-photo-grid.layout-collage-3 .detail-photo-cell.is-tall {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      height: 100%;
+    }
+
+    .detail-photo-grid.layout-collage-3 .detail-photo-cell.is-stack {
+      grid-column: 2;
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Unit B: 좌우 2장 동일 비율 나란히 배치 */
+    .detail-photo-grid.layout-pair-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-photo-grid.layout-pair-2 .detail-photo-cell {
+      aspect-ratio: 4 / 3;
+    }
+
+    .detail-photo-cell {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    /* 절대 위치로 채워 모바일/iOS Safari에서도 행 높이가 틀어지거나 튀어나오지 않게 보장 */
+    .detail-photo-cell img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .detail-photo-cell:hover img {
+      transform: scale(1.025);
+    }
+
+    .detail-photo-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* DESIGN NOTE 박스 (직각 모서리 · 위 사진 그리드와 좌우 폭 100% 일치) */
     .design-note-box {
+      width: 100%;
       background-color: var(--bg-note);
       border-radius: 0;
       padding: 20px 22px;
@@ -1510,6 +1673,9 @@
       color: var(--text-primary);
     }
 
+    /* ========================================================================
+       7. HIDDEN ASSET MODAL & TOAST
+       ======================================================================== */
     .asset-fab {
       display: none !important;
       position: fixed;
@@ -1700,6 +1866,7 @@
 </head>
 <body>
 
+  <!-- INTRO SPLASH -->
   <div id="introSplash" class="intro-splash" role="presentation" title="클릭하여 입장">
     <div class="intro-logo-stage">
       <div id="introStep1" class="intro-step">
@@ -1740,6 +1907,7 @@
     </div>
   </div>
 
+  <!-- FIXED HEADER -->
   <header id="siteHeader" class="site-header is-hero-overlay">
     <div class="header-inner">
       <button id="headerBrandBtn" class="header-brand-btn" type="button" aria-label="홈으로 이동">
@@ -1767,6 +1935,7 @@
     </div>
   </header>
 
+  <!-- RIGHT NAVIGATION DRAWER -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="navDrawer" class="nav-drawer" aria-label="사이트 내비게이션">
     <div>
@@ -1793,6 +1962,7 @@
     </div>
   </aside>
 
+  <!-- MAIN HOME VIEW -->
   <main id="homePage" class="page-view is-active">
 
     <section id="hero" class="hero-section">
@@ -1911,6 +2081,7 @@
     </footer>
   </main>
 
+  <!-- ARCHIVE DETAIL VIEW -->
   <section id="archivePage" class="page-view archive-page" aria-label="프로젝트 상세 아카이브">
     <div class="container">
       <div class="archive-top-bar">
@@ -1935,7 +2106,7 @@
             />
             <div id="archiveSingleFallback" class="img-fallback archive-img-fallback" data-display="flex">
               <strong id="archiveFallbackTitle">IMAGE</strong>
-              <span>사진 파일을 같은 폴더에 넣거나 우측 하단 '내 사진·로고 연결하기'로 불러오세요.</span>
+              <span>사진 파일을 같은 폴더에 넣어 주세요.</span>
             </div>
           </div>
 
@@ -1965,6 +2136,9 @@
             <div id="archiveLeadGroup" class="archive-lead-group"></div>
             <div id="archiveIntroBlock" class="editorial-block" style="display:none;"></div>
 
+            <!-- Unit A (3장 콜라주) · Unit B (2장 가로 배치) 디테일 사진 영역 -->
+            <div id="archiveDetailPhotos" class="detail-photo-grid" style="display:none;"></div>
+
             <div id="archiveNoteBox" class="design-note-box">
               <div id="archiveNoteTitle" class="design-note-title">DESIGN NOTE</div>
               <ul id="archiveNoteList" class="design-note-list"></ul>
@@ -1990,6 +2164,7 @@
     </div>
   </section>
 
+  <!-- HIDDEN ASSET LINKER (기존 구조 유지 · 화면 비표시) -->
   <button id="assetFabBtn" class="asset-fab" type="button">내 사진·로고 연결하기</button>
 
   <div id="assetModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
@@ -2018,6 +2193,9 @@
     (function () {
       'use strict';
 
+      /* ----------------------------------------------------------------------
+         1. 프로젝트 및 메인 카드 데이터 정의
+         ---------------------------------------------------------------------- */
       const projectsData = [
         {
           id: 'brand-space',
@@ -2137,6 +2315,27 @@
               ['할머니의 볕이 묻어 있는 텃밭 용품을 깔끔하게 정리하고 담을 수 있는 수납장을 만들고자 했습니다.']
             ]
           },
+          // DESIGN NOTE 상단 3장 디테일 콜라주 (좌 1세로 + 우 2가로)
+          detailGallery: {
+            layout: 'collage-3',
+            photos: [
+              {
+                src: './KakaoTalk_20261222_174125997.jpg',
+                alt: 'P-Project furniture A — 확장 상판 및 구조 지지체 디테일',
+                position: 'center center'
+              },
+              {
+                src: './KakaoTalk_20261222_174125997_01.jpg',
+                alt: 'P-Project furniture A — 상부 개방형 수납공간',
+                position: 'center center'
+              },
+              {
+                src: './KakaoTalk_20261222_174125997_02.jpg',
+                alt: 'P-Project furniture A — 하부 폐쇄형 도어 및 원목 핸들',
+                position: 'center center'
+              }
+            ]
+          },
           noteTitle: 'DESIGN NOTE',
           points: [
             '상판을 본체보다 넓게 확장하여 테이블로 활용할 수 있도록 디자인',
@@ -2175,6 +2374,22 @@
             paragraphs: [
               ['소쿠리는 무언가를 담아내는 그릇이자, 누군가의 정성과 손길이 더해져 완성됩니다. 이러한 의미를 수납장에도 함께 담고자 했습니다.'],
               ['할머니의 신발에는 매일 오가며 걸어온 길과 일상의 흔적이 고스란히 담겨 있습니다. 현관에 신발장이 없어 야외에 신발을 여럿 두고 생활하시는 할머니를 위해, 매일이 묻어 있는 신발을 깔끔하게 정리하고 담을 수 있는 신발장을 만들고자 했습니다.']
+            ]
+          },
+          // DESIGN NOTE 상단 2장 가로 배치
+          detailGallery: {
+            layout: 'pair-2',
+            photos: [
+              {
+                src: './KakaoTalk_20261222_174725308.jpg',
+                alt: 'P-Project furniture B — 라운드 처리된 상부 도어 및 원목 핸들',
+                position: 'center center'
+              },
+              {
+                src: './KakaoTalk_20261222_174810549.jpg',
+                alt: 'P-Project furniture B — 내부 신발 수납 선반 디테일',
+                position: '78% center'
+              }
             ]
           },
           noteTitle: 'DESIGN NOTE',
@@ -2285,11 +2500,19 @@
         { key: 'f.png', label: 'P-Project furniture Aging in Place (세트 1/2)', hints: ['f.png'] },
         { key: 'fo.png', label: 'P-Project furniture Aging in Place (세트 2/2 · 도어 오픈)', hints: ['fo.png'] },
         { key: 'f1.png', label: 'P-Project furniture A', hints: ['f1.png'] },
+        { key: 'KakaoTalk_20261222_174125997.jpg', label: 'P-Project A 디테일 (좌측 세로)', hints: ['174125997.jpg', 'fa1'] },
+        { key: 'KakaoTalk_20261222_174125997_01.jpg', label: 'P-Project A 디테일 (우측 상단)', hints: ['174125997_01', 'fa2'] },
+        { key: 'KakaoTalk_20261222_174125997_02.jpg', label: 'P-Project A 디테일 (우측 하단)', hints: ['174125997_02', 'fa3'] },
         { key: 'f2.png', label: 'P-Project furniture B (1/2)', hints: ['f2.png'] },
         { key: 'fd.png', label: 'P-Project furniture B (2/2 · 핸들 디테일)', hints: ['fd.png', 'unit b'] },
+        { key: 'KakaoTalk_20261222_174725308.jpg', label: 'P-Project B 디테일 (좌측 · 라운드 도어)', hints: ['174725308', 'fb1'] },
+        { key: 'KakaoTalk_20261222_174810549.jpg', label: 'P-Project B 디테일 (우측 · 내부 선반)', hints: ['174810549', 'fb2'] },
         { key: '[실내건축종합설계3 C반] 202333047 최서림 본패널(갈치골목).jpg', label: '3-1 MYEONGDONG RENOVATION PROJECT', hints: ['갈치골목', '본패널', 'myeongdong'] }
       ];
 
+      /* ----------------------------------------------------------------------
+         2. 상태 변수 및 DOM 요소 참조
+         ---------------------------------------------------------------------- */
       const customAssetMap = {};
       let currentPage = 'home';
       let activeProjectIndex = 0;
@@ -2340,6 +2563,7 @@
       const archiveCategoryTag = document.getElementById('archiveCategoryTag');
       const archiveLeadGroup = document.getElementById('archiveLeadGroup');
       const archiveIntroBlock = document.getElementById('archiveIntroBlock');
+      const archiveDetailPhotos = document.getElementById('archiveDetailPhotos');
       const archiveNoteTitle = document.getElementById('archiveNoteTitle');
       const archiveNoteList = document.getElementById('archiveNoteList');
       const archiveOutroBlock = document.getElementById('archiveOutroBlock');
@@ -2358,6 +2582,9 @@
       const assetSlotList = document.getElementById('assetSlotList');
       const toastBox = document.getElementById('toastBox');
 
+      /* ----------------------------------------------------------------------
+         3. 유틸리티 함수
+         ---------------------------------------------------------------------- */
       function showToast(msg) {
         toastBox.textContent = msg;
         toastBox.classList.add('is-show');
@@ -2405,6 +2632,9 @@
           .replace(/"/g, '&quot;');
       }
 
+      /* ----------------------------------------------------------------------
+         4. 인트로 및 헤더 스크롤 상태 관리
+         ---------------------------------------------------------------------- */
       function clearIntroTimers() {
         while (introTimers.length) {
           clearTimeout(introTimers.pop());
@@ -2441,7 +2671,6 @@
 
       runIntroSequence();
       introTimers.push(setTimeout(dismissIntro, 4500));
-
       introSplash.addEventListener('click', dismissIntro);
 
       function updateHeaderAppearance() {
@@ -2464,6 +2693,9 @@
       window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
       window.addEventListener('resize', updateHeaderAppearance);
 
+      /* ----------------------------------------------------------------------
+         5. 드로어 & 페이지 전환
+         ---------------------------------------------------------------------- */
       function openDrawer() {
         drawerBackdrop.classList.add('is-open');
         navDrawer.classList.add('is-open');
@@ -2544,6 +2776,9 @@
         });
       });
 
+      /* ----------------------------------------------------------------------
+         6. 메인 6개 카드 및 드로어 렌더링
+         ---------------------------------------------------------------------- */
       function renderHomeProjectCards() {
         homeProjectGrid.innerHTML = '';
         homeCards.forEach(function (card) {
@@ -2602,6 +2837,9 @@
         });
       }
 
+      /* ----------------------------------------------------------------------
+         7. 가로 슬라이더 로직
+         ---------------------------------------------------------------------- */
       function updateCarouselPosition(animate) {
         if (!currentSlides.length) return;
         if (animate) {
@@ -2681,6 +2919,9 @@
         if (carouselStartX !== null) endCarouselDrag();
       });
 
+      /* ----------------------------------------------------------------------
+         8. 아카이브 상세 페이지 렌더링 (디테일 사진 콜라주 포함)
+         ---------------------------------------------------------------------- */
       function renderEditorialBlock(containerEl, blockData) {
         if (!blockData) {
           containerEl.style.display = 'none';
@@ -2696,6 +2937,51 @@
           html += '<p>' + lines.map(escapeHtml).join('<br />') + '</p>';
         });
         containerEl.innerHTML = html;
+      }
+
+      /**
+       * DESIGN NOTE 박스 바로 위에 배치되는 디테일 사진 그리드를 렌더링합니다.
+       * - collage-3 (Unit A): 좌측 세로 1장 + 우측 상하 2장
+       * - pair-2 (Unit B): 좌우 2장 동일 비율 배치
+       */
+      function renderDetailGallery(galleryData) {
+        if (!galleryData || !Array.isArray(galleryData.photos) || !galleryData.photos.length) {
+          archiveDetailPhotos.style.display = 'none';
+          archiveDetailPhotos.className = 'detail-photo-grid';
+          archiveDetailPhotos.innerHTML = '';
+          return;
+        }
+
+        const layoutClass = galleryData.layout === 'collage-3' ? 'layout-collage-3' : 'layout-pair-2';
+        archiveDetailPhotos.className = 'detail-photo-grid ' + layoutClass;
+        archiveDetailPhotos.style.display = 'grid';
+
+        archiveDetailPhotos.innerHTML = galleryData.photos.map(function (photo, idx) {
+          const assetKey = getAssetKeyFromPath(photo.src);
+          const resolvedSrc = resolveAssetSrc(photo.src);
+          let cellClass = 'detail-photo-cell';
+
+          if (galleryData.layout === 'collage-3') {
+            cellClass += idx === 0 ? ' is-tall' : ' is-stack';
+          }
+
+          const objPosStyle = photo.position ? ' style="object-position:' + escapeHtml(photo.position) + ';"' : '';
+
+          return (
+            '<div class="' + cellClass + '">' +
+              '<img src="' + escapeHtml(resolvedSrc) + '"' +
+              ' data-orig-src="' + escapeHtml(photo.src) + '"' +
+              ' data-asset-key="' + escapeHtml(assetKey) + '"' +
+              ' alt="' + escapeHtml(photo.alt || '디테일 사진') + '"' +
+              objPosStyle +
+              ' onload="window.__handleImgLoad(this)"' +
+              ' onerror="window.__handleImgError(this)" />' +
+              '<div class="img-fallback detail-photo-fallback" data-display="flex">' +
+                '<span>' + escapeHtml(assetKey) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
       }
 
       function renderArchiveImage(preserveSlideIndex) {
@@ -2730,7 +3016,7 @@
               ' onerror="window.__handleImgError(this)" />' +
               '<div class="img-fallback archive-img-fallback" data-display="flex">' +
                 '<strong>' + escapeHtml(imgObj.label || proj.title) + ' (' + (sIdx + 1) + '/' + currentSlides.length + ')</strong>' +
-                '<span>' + escapeHtml(assetKey) + ' 파일을 같은 폴더에 넣거나 사진 연결 도구로 불러오세요.</span>' +
+                '<span>' + escapeHtml(assetKey) + ' 이미지를 불러올 수 없습니다.</span>' +
               '</div>';
 
             spaceCarouselTrack.appendChild(slideDiv);
@@ -2824,6 +3110,9 @@
 
         renderEditorialBlock(archiveIntroBlock, proj.introBlock);
 
+        // DESIGN NOTE 상단 디테일 사진 렌더링 (Unit A: 3장 콜라주, Unit B: 2장 가로 배치)
+        renderDetailGallery(proj.detailGallery);
+
         archiveNoteTitle.textContent = proj.noteTitle || 'DESIGN NOTE';
         archiveNoteList.innerHTML = (proj.points || [])
           .map(function (pt) { return '<li>' + escapeHtml(pt) + '</li>'; })
@@ -2870,6 +3159,9 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      /* ----------------------------------------------------------------------
+         9. 키보드 단축키 & 자산 연결 유틸리티
+         ---------------------------------------------------------------------- */
       window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           if (assetModalBackdrop.classList.contains('is-open')) {
@@ -2919,6 +3211,7 @@
 
         if (currentPage === 'archive') {
           renderArchiveImage(true);
+          renderDetailGallery(projectsData[activeProjectIndex].detailGallery);
         }
       }
 
@@ -3025,6 +3318,9 @@
         }
       });
 
+      /* ----------------------------------------------------------------------
+         10. 초기 렌더링
+         ---------------------------------------------------------------------- */
       renderHomeProjectCards();
       renderDrawerProjects();
       updateHeaderAppearance();
